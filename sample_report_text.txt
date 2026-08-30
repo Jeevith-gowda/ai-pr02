@@ -1,0 +1,4536 @@
+Artificial Intelligent Systems  
+ITCS 6150/8150 – Spring 2025 
+
+Programming Project – 2  
+
+Solving N-queens problem using hill-climbing 
+search and its variants  
+
+Submitted by  
+
+Nithish Kumar  Jakkampudi 
+Aashish Reddy Shenagapally   
+
+        Id: 801445045                      
+
+Id: 801450855 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+TABLE OF CONTENTS 
+
+S.NO  CONTENTS 
+
+1 
+
+2 
+
+3 
+
+4 
+
+5 
+
+6 
+
+7 
+
+8 
+
+9 
+
+Problem Statement 
+
+The Project 
+
+Introduction 
+
+Hill-Climbing Search Variants 
+
+Program Structure 
+
+Source Code 
+
+Results 
+
+Problem-Solving Path 
+
+Conclusion 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+PROBLEM STATEMENT  
+
+The N-Queens Problem consists of placing N queens on an NxN chessboard so that no two queens can 
+capture each other. That is, no two queens are allowed to be placed on the same row, the same column, 
+or the same diagonal. The following figure illustrates a solution to the 4-Queens Problem.  
+
+The problem of finding all the solutions to the 8-queens problem can be quite computationally 
+expensive, as there are 64C8 = 4,426,165,368 possible arrangements of eight queens on an 8 x 8 board, 
+but only 92 solutions. 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+THE PROJECT  
+
+In this project, we will experiment with the n-queens problem by using hill-climbing search and its 
+variants. Read the slides or textbook carefully for the basic hill-climbing algorithm as applied to the 
+8-queens problem. However, our program should treat the number of queens as a variable. and allows 
+the user to input the value of n. Using a programming language of our choice, implement the following:  
+
+-  Hill climbing search  
+-  Hill-climbing search with sideways move  
+-  Random-restart hill-climbing with and without sideways move  
+
+Our program should report the following with respect to the 8-queens problem: 
+
+A. Hill climbing search.  
+
+Run several times, i.e. 50, 100 to 1500, and report success and failure rates.  
+The average number of steps when it succeeds.  
+The average number of steps when it fails.  
+The search sequences from four random initial configurations.  
+
+B. Hill-climbing search with sideways move.  
+
+Run several times, i.e. 50, 100 to 1500, and report success and failure rates.  
+The average number of steps when it succeeds.  
+The average number of steps when it fails.  
+The search sequences from four random initial configurations.  
+
+C. Random-restart hill-climbing search.  
+
+The average number of random restarts required without sideways move.  
+The average number of steps required without sideways move.  
+The average number of random restarts used with sideways move.  
+The average number of steps required with sideways move. 
+
+ 
+ 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+INTRODUCTION 
+
+The N-Queens problem:  
+
+Arranging N chess queens on a NxN chessboard in a way that prevents two queens from attacking one 
+another is known as the N-Queens problem. Queens are adaptable pieces since they can move 
+diagonally, vertically, and horizontally. As a result, arranging the queens so they don't share a row, 
+column, or diagonal is a legitimate option. There are 92 possible queen configurations for an 8x8 
+chessboard that satisfy these requirements. 
+
+Problem Formulation:  
+
+Initial State: The problem begins with an initial arrangement of N-Queens positioned on the 
+chessboard.  
+Goal State: The objective is to achieve a state where 'N' Queens are positioned on the chessboard 
+without any conflicts between them.  
+States: Various configurations of Queens achieved through movements across the chessboard. Actions: 
+The possible actions involve relocating a Queen to another square if it is currently in conflict with 
+another Queen.  
+Performance: Performance is evaluated based on the number of steps required to reach the solution 
+configuration, along with the success and failure rates.  
+
+The Hill-Climbing algorithm: In artificial intelligence, the Hill-Climbing algorithm is a heuristic 
+search method frequently used to solve optimisation problems. Starting with an arbitrary solution, it 
+runs iteratively trying to improve it by constantly changing the answer. Should a change produce a 
+better solution, the method then goes on to further hone it. This procedure keeps on until more 
+improvements cannot be done. 
+
+Representing the link between the objective function—which stands for the goal state—and the state 
+space, the graph shows how the Hill-Climbing method works. Should the algorithm arrive upon a 
+"shoulder," it denotes a point of intersection where it gets caught and must modify queen placement to 
+advance. Both of which are positive results, this change could either directly lead to the goal state or 
+result in improvement. On the other hand, if the method discovers a "flat local maximum" during its 
+search, it indicates a condition in which it is much hampered with little chances of development. 
+
+Local Maximum: A state that is superior to its neighboring states but is not the best possible state. 
+Global Maximum: The optimum state with the highest objective function value.  
+Current State: The state where the agent is presently situated.  
+Flat Local Maximum: A state space where all neighboring states offer identical values, resulting in no 
+advancement.  
+Shoulder: A plateau featuring a slope upwards.  
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Steepest-Ascent Hill-Climbing: Steepest-Ascent Hill-Climbing, a variant of the algorithm, evaluates all 
+neighboring nodes and selects the one closest to the desired solution state based on its heuristic value. If 
+no superior successor is identified, the search concludes unsuccessfully.  
+f(n) = g(n) + h(n)  
+g(n) = cost so far to reach n.  
+h(n) = estimated cost from n to goal.  
+f(n) = estimated total cost of path through n to goal.  
+
+Process of Solving N-Queens:  
+
+Say you have an 8x8 chessboard and eight chess queens. Setting the Queens on the board so that none of 
+them may fight one another presents a difficulty. Two Queens cannot so share the same row, column, or 
+diagonal. Though intimidating, the procedure may be broken out into doable phases. A program uses a 
+stack to monitor where every Queen is placed, therefore addressing this chore. The program marks the 
+location of a Queen in a record on the stack as it chooses where to put her. Still another factor is the 
+current count of filled rows. Beginning in the first row and column, the software seeks to locate a 
+Queen. Should a collision arise—that is, if another Queen is threatened—the program moves the new 
+queen to the next column. This process keeps on until a clash-free place is discovered; at that time the 
+filled row count rises and the software advances to the next row. 
+
+Using hill climbing search, the 8-Queen puzzle is solved iteratively until the goal state where h = 0 is 
+reached, hence minimising the heuristic function h(n). It starts off randomly placing eight queens on an 
+8x8 board. It then figures the heuristic value h(n). In further versions, the method moves queens column 
+by column in search of declining h(n). It pauses when no lower h(n) value matches the past iterations. 
+When the target state is reached, the evaluation function f(n) is defined as f(n) = h(n), therefore 
+producing the intended outcome of f(n)1 = 0. Should h(n) not show improvement, the process repeats 
+over with a fresh random queen placement until the desired state is reached.  
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+HILL-CLIMBING SEARCH VARIANTS  
+
+Three different methods can be used in hill-climbing search. Though with different approaches, all 
+techniques use an incremental strategy to investigate surrounding states for improved optimisation 
+values. The three compared variations are as follows:   
+1. Standard Hill-Climbing Search  
+2. Hill-Climbing Search incorporating Sideways Moves  
+3. Random Restart Hill-Climbing, including:  
+                a. With Sideways Moves  
+                b. Without Sideways Moves  
+
+Standard Hill-Climbing Search: The technique continuously looks for states with higher objective 
+function values than the current state in the conventional Hill-Climbing Search method, which is used to 
+solve problems like the NxN Queens problem. In order to reach the objective state, where N queens are 
+positioned on the chessboard without colliding, this approach repeatedly looks for improved 
+configurations until no more iterations result in improvements in state values. 
+
+Hill-Climbing Search with Sideways Moves: A local search technique called "hill-climbing search 
+with sideways moves" is used to solve optimization problems by attempting to locate the optimal 
+solution inside a specified search space. It begins with a first solution and works its way uphill towards 
+better solutions by iteratively improving it by making little adjustments to nearby solutions. But unlike 
+conventional hill-climbing algorithms, it permits sideways moves, allowing it to explore more varied 
+areas of the search space by moving to solutions of comparable quality. This increases the chance of 
+swinging between solutions but also helps avoid becoming trapped in local optima. When no more 
+effective solution or sideways motion is discovered, the algorithm stops. 
+
+Random Restart Hill-Climbing Search: This method involves the algorithm regularly stopping its 
+current search and beginning over from an initial state that is chosen at random. This method introduces 
+randomness into the search process in an attempt to get beyond the drawbacks of becoming trapped in 
+local maxima. The algorithm improves the likelihood of discovering the global maximum or a superior 
+solution by repeatedly restarting from different beginning locations. The algorithm's resilience and 
+ability to avoid local optima are enhanced by this technique, but the frequent restarts result in higher 
+computing expenses. 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Program Structure 
+
+Global Variables: 
+
+random: regarding the creation of random integers. 
+
+Class: 
+
+QueenBoard: specifies the N-Queens board and corresponding techniques. 
+
+Methods: 
+
+-  generate_random_board(): Creates an arbitrary board arrangement. 
+- 
+
+count_attacking_pairs(positions): Calculates the heuristic by counting pairs of queens 
+attacking one another. 
+
+-  generate_neighbors(current_positions): generates neighbouring states by shifting one 
+
+- 
+- 
+
+queen. 
+evaluate_neighbors(neighbors): For every neighbour, returns heuristic values. 
+select_best_neighbor(neighbor_attacks, allow_sideways, current_attack_count): 
+chooses the best neighbour using optional sideways motions. 
+
+-  display_board(positions) & print_iteration(): Print debug and visualisation board 
+
+states. 
+
+Function Definitions: 
+
+statistics(): Shows average steps and success/failed rates. 
+
+- 
+-  hill_climbing_solver(): Uses the hill climbing method (with optional sideways 
+
+motions). 
+
+-  hill_climbing_with_random_restart(): Solvers of the problem use random restarts 
+
+with hill climbing. 
+cal_avg(numbers): finds the mean of a list. 
+
+- 
+-  user_input(): Get user input on the algorithm choice and queen count. 
+-  nithish_aashish(): Main purpose running the suitable solver depending on user input. 
+
+ 
+ 
+ 
+ 
+Source Code 
+
+import random 
+
+class QueenBoard: # Represents an N-Queen board 
+
+   """ 
+
+   Represents an N-Queens board configuration and provides methods to 
+
+manipulate and evaluate it. 
+
+   """ 
+
+   def __init__(self, board_size): #Initialize the board with a given 
+
+size. 
+
+       self.board_size = board_size 
+
+       self.queen_positions = None  # List to store the column index of 
+
+the queen in each row 
+
+   def get_queen_index_in_row(self, row_index): #Retrieve the queen's 
+
+column index from a given row. 
+
+       for col_index in range(self.board_size): 
+
+           if self.board[row_index][col_index]: 
+
+               return col_index 
+
+   def generate_random_board(self): #Generating a random board 
+
+configuration for the N-Queens problem. 
+
+       self.queen_positions = [random.randint(0, self.board_size - 1) for 
+
+_ in range(self.board_size)] 
+
+   def count_attacking_pairs(self, positions): #Counting the number of 
+
+pairs of queens that attacks each other. 
+
+       """ 
+
+       Two queens attack each other if they are in the same column or on 
+
+the same diagonal. 
+
+       """ 
+
+       attack_count = 0 
+
+       for i in range(self.board_size): 
+
+           for j in range(i + 1, self.board_size): 
+
+               if abs(i - j) == abs(positions[i] - positions[j]) or 
+
+positions[i] == positions[j]: 
+
+                   attack_count += 1 
+
+ 
+ 
+ 
+       
+ 
+       
+ 
+       
+ 
+       return attack_count 
+
+   def generate_neighbors(self, current_positions): 
+
+       """ 
+
+       Generating all possible neighbor configurations by moving one 
+
+queen to a different column in its row. 
+
+       """ 
+
+       neighbors = [] 
+
+       for row in range(self.board_size): 
+
+           for col in range(self.board_size): 
+
+               if current_positions[row] != col: 
+
+                   neighbor = list(current_positions) 
+
+                   neighbor[row] = col 
+
+                   neighbors.append(neighbor) 
+
+       return neighbors 
+
+   def evaluate_neighbors(self, neighbors): 
+
+       """ 
+
+       Evaluate each neighbor configuration by computing its number of 
+
+attacking pairs. 
+
+       """ 
+
+       return [self.count_attacking_pairs(positions) for positions in 
+
+neighbors] 
+
+   def select_best_neighbor(self, neighbor_attacks, allow_sideways=False, 
+
+current_attack_count=None): 
+
+       """ 
+
+       Select the best neighbor based on the number of attacking pairs. 
+
+       If sideways moves are allowed, a neighbor with the same attack 
+
+count might be chosen randomly. 
+
+       """ 
+
+       best_index = neighbor_attacks.index(min(neighbor_attacks)) 
+
+       if allow_sideways and neighbor_attacks[best_index] == 
+
+current_attack_count: 
+
+           # Randomly choose among all neighbors with the same attack 
+
+count if sideways move is allowed 
+
+           best_index = random.choice([i for i, count in 
+
+enumerate(neighbor_attacks) if count == current_attack_count]) 
+
+       return best_index 
+
+   def print_iteration(self, iteration, special_iterations, 
+
+current_positions, message, show_board=True): 
+
+       """ 
+
+ 
+ 
+ 
+ 
+       Print a message and board state at specific iterations for 
+
+debugging. 
+
+       """ 
+
+       if iteration in special_iterations: 
+
+           print(message) 
+
+           if show_board: 
+
+               self.display_board(current_positions) 
+
+   def display_board(self, positions=None): 
+
+       """ 
+
+       Display the board configuration. 
+
+       """ 
+
+       if positions is None: 
+
+           positions = self.queen_positions 
+
+       for row in range(self.board_size): 
+
+           line = ['Q' if col == positions[row] else '.' for col in 
+
+range(self.board_size)] 
+
+           print(' '.join(line)) 
+
+def statistics(successes, failures, steps_success, steps_failure, 
+
+total_iterations): 
+
+   """ 
+
+   Print the statistics of the algorithm's performance. 
+
+   """ 
+
+   success_rate = successes / total_iterations 
+
+   failure_rate = failures / total_iterations 
+
+   avg_success_steps = steps_success / successes if successes else 0 
+
+   avg_failure_steps = steps_failure / failures if failures else 0 
+
+   print(f"Success Rate: {success_rate:.2%}") 
+
+   print(f"Failure Rate: {failure_rate:.2%}") 
+
+   print(f"Average Steps (Success): {avg_success_steps:.2f}") 
+
+   print(f"Average Steps (Failure): {avg_failure_steps:.2f}") 
+
+def hill_climbing_solver(board_instance, total_iterations=1500, 
+
+allow_sideways=False, max_sideways_moves=100): 
+
+   """ 
+
+   Solve the N-Queens problem using a hill-climbing approach. 
+
+   """ 
+
+   special_iterations = random.sample(range(total_iterations), 4)  # 
+
+Random iterations for debug output 
+
+ 
+ 
+ 
+ 
+ 
+ 
+   success_count = 0 
+
+   failure_count = 0 
+
+   steps_success = 0 
+
+   steps_failure = 0 
+
+   count = 1 
+
+   for i in range(total_iterations): 
+
+       if i in special_iterations: 
+
+           print(f"{count}. Special Iteration: {i}") 
+
+           count += 1 
+
+       board_instance.generate_random_board() 
+
+       attack_count = 
+
+board_instance.count_attacking_pairs(board_instance.queen_positions) 
+
+       current_config = board_instance.queen_positions 
+
+       board_instance.print_iteration(i, special_iterations, 
+
+current_config, "Initial State:") 
+
+       sideways_count = 0 
+
+       for step in range(total_iterations): 
+
+           # Check if a solution has been found (no attacking pairs) 
+
+           if attack_count == 0: 
+
+               success_count += 1 
+
+               steps_success += step 
+
+               board_instance.print_iteration(i, special_iterations, 
+
+current_config, "Solution Found", False) 
+
+               break 
+
+           neighbors = board_instance.generate_neighbors(current_config) 
+
+           neighbor_attacks = 
+
+board_instance.evaluate_neighbors(neighbors) 
+
+           best_neighbor = 
+
+board_instance.select_best_neighbor(neighbor_attacks, allow_sideways, 
+
+attack_count) 
+
+           if allow_sideways and neighbor_attacks[best_neighbor] == 
+
+attack_count: 
+
+               sideways_count += 1 
+
+           # If no improvement or sideways move limit is reached, mark as 
+
+failure. 
+
+           if (not allow_sideways and neighbor_attacks[best_neighbor] >= 
+
+attack_count) or \ 
+
+              (allow_sideways and sideways_count >= max_sideways_moves): 
+
+               board_instance.print_iteration(i, special_iterations, 
+
+current_config, "No Improvement - Failure", False) 
+
+               failure_count += 1 
+
+               steps_failure += step 
+
+ 
+               break 
+
+           # Move to the best neighbor 
+
+           current_config = neighbors[best_neighbor] 
+
+           attack_count = neighbor_attacks[best_neighbor] 
+
+           board_instance.print_iteration(i, special_iterations, 
+
+current_config, "Next State:") 
+
+   statistics(success_count, failure_count, steps_success, steps_failure, 
+
+total_iterations) 
+
+def cal_avg(numbers): 
+
+   """ 
+
+   Calculate the average of a list of numbers. 
+
+   """ 
+
+   return sum(numbers) / len(numbers) if numbers else 0 
+
+def hill_climbing_with_random_restart(board_instance, 
+
+total_iterations=100, allow_sideways=False, max_sideways_moves=10, 
+
+max_restarts=100): 
+
+   """ 
+
+   Solve the N-Queens problem using hill-climbing with random restarts. 
+
+   """ 
+
+   def print_board(positions): 
+
+       """ Utility to print the board configuration. """ 
+
+       n = len(positions) 
+
+       for row in range(n): 
+
+           row_str = "" 
+
+           for col in range(n): 
+
+               row_str += "Q " if positions[row] == col else ". " 
+
+           print(row_str) 
+
+   restart_counts = [] 
+
+   step_counts = [] 
+
+   for i in range(total_iterations): 
+
+       board_instance.generate_random_board() 
+
+       attack_count = 
+
+board_instance.count_attacking_pairs(board_instance.queen_positions) 
+
+       current_config = board_instance.queen_positions 
+
+       sideways_count = 0 
+
+       restarts = 0 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+       steps = 0 
+
+       while attack_count > 0: 
+
+           neighbors = board_instance.generate_neighbors(current_config) 
+
+           neighbor_attacks = 
+
+board_instance.evaluate_neighbors(neighbors) 
+
+           best_neighbor = 
+
+board_instance.select_best_neighbor(neighbor_attacks, allow_sideways, 
+
+attack_count) 
+
+           if neighbor_attacks[best_neighbor] >= attack_count: 
+
+               if allow_sideways and neighbor_attacks[best_neighbor] == 
+
+attack_count: 
+
+                   sideways_count += 1 
+
+               else: 
+
+                   board_instance.generate_random_board() 
+
+                   restarts += 1 
+
+                   attack_count = 
+
+board_instance.count_attacking_pairs(board_instance.queen_positions) 
+
+                   current_config = board_instance.queen_positions 
+
+                   continue 
+
+           if allow_sideways and sideways_count >= max_sideways_moves: 
+
+               sideways_count = 0 
+
+               board_instance.generate_random_board() 
+
+               restarts += 1 
+
+               attack_count = 
+
+board_instance.count_attacking_pairs(board_instance.queen_positions) 
+
+               current_config = board_instance.queen_positions 
+
+               continue 
+
+           if restarts >= max_restarts: 
+
+               break 
+
+           current_config = neighbors[best_neighbor] 
+
+           attack_count = neighbor_attacks[best_neighbor] 
+
+           steps += 1 
+
+       restart_counts.append(restarts) 
+
+       step_counts.append(steps) 
+
+       print(f"Iteration {i+1}:") 
+
+       print_board(current_config) 
+
+       print(f"Steps: {steps}, Restarts: {restarts}\n") 
+
+   print(f'Average Restarts with{"out" if not allow_sideways else ""} 
+
+sideways move: {cal_avg(restart_counts)}') 
+
+ 
+ 
+ 
+   print(f'Average Steps required with{"out" if not allow_sideways else 
+
+""} sideways move: {cal_avg(step_counts)}') 
+
+def user_input(): 
+
+   """ 
+
+   takes the input from the user for no.of queens and choice of method 
+
+   """ 
+
+   num_queens = int(input("Enter the number of queens : ")) 
+
+   algo_choice = int(input("1. Hill Climbing\n2. Hill Climbing with 
+
+Sideways move\n3. Random Restart Hill Climbing without sideway move\n4. 
+
+Random Restart Hill Climbing with Sideways move\nEnter your Choice: ")) 
+
+   return num_queens, algo_choice 
+
+def nithish_aashish(): 
+
+   """ 
+
+   function to execute the N-Queens solver based on user input. 
+
+   """ 
+
+   num_queens, algo_choice = user_input() 
+
+   board_instance = QueenBoard(num_queens) 
+
+   if algo_choice < 3: 
+
+       hill_climbing_solver(board_instance, allow_sideways=(algo_choice 
+
+== 2)) 
+
+   else: 
+
+       hill_climbing_with_random_restart(board_instance, 
+
+allow_sideways=(algo_choice == 4)) 
+
+if __name__ == '__main__': 
+
+   nithish_aashish() 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+RESULTS: 
+
+No. of 
+Queens 
+
+Hill-Climbing 
+Variant 
+
+Success 
+Rate  
+
+Failure 
+Rate 
+
+Average 
+no. of 
+Steps 
+(Success) 
+
+Average 
+no. of 
+Steps 
+(Failure) 
+
+Number 
+of 
+Restarts 
+
+8 
+
+Hill Climbing  
+
+14.00% 
+
+86.00% 
+
+4.02 
+
+3.06 
+
+8 
+
+8 
+
+8 
+
+Hill Climbing 
+with Sideways 
+move  
+
+Random Restart 
+Hill Climbing 
+without 
+sideways move 
+
+Random Restart 
+Hill Climbing 
+with move  
+
+94% 
+
+3.4% 
+
+19.14 
+
+102.55 
+
+100% 
+
+ 0% 
+
+21.04 
+
+100% 
+
+   0% 
+
+17.87 
+
+0 
+
+0 
+
+0 
+
+0 
+
+5.57 
+
+0.85 
+
+ 
+ 
+ 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+ 
+ 
+ 
+Output Screenshots: 
+
+1. Hill Climbing 
+
+ 
+ 
+ 
+ 
+2. Hill Climbing with Sideways move 
+
+ 
+ 
+3. Random Restart Hill Climbing without sideways move 
+
+ 
+4. Random Restart Hill Climbing with sideways move 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+PROBLEM SOLVING PATH : 
+
+1. Hill Climbing  
+
+Enter the number of queens : 8 
+1. Hill Climbing 
+2. Hill Climbing with Sideways move 
+3. Random Restart Hill Climbing without sideway move 
+4. Random Restart Hill Climbing with Sideways move 
+Enter your Choice: 1 
+1. Special Iteration: 104 
+Initial State: 
+. . . . Q . . . 
+. . . Q . . . . 
+. . . . . . Q . 
+. . . . Q . . . 
+. . . . . Q . . 
+. . Q . . . . . 
+. . Q . . . . . 
+. . Q . . . . . 
+Next State: 
+Q . . . . . . . 
+. . . Q . . . . 
+. . . . . . Q . 
+. . . . Q . . . 
+. . . . . Q . . 
+. . Q . . . . . 
+. . Q . . . . . 
+. . Q . . . . . 
+Next State: 
+Q . . . . . . . 
+. . . Q . . . . 
+. . . . . . Q . 
+. . . . Q . . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. . Q . . . . . 
+. . Q . . . . . 
+Next State: 
+Q . . . . . . . 
+. . . Q . . . . 
+. . . . . . Q . 
+. . . . Q . . . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . Q . . . . . 
+. . Q . . . . . 
+
+ 
+ 
+Next State: 
+Q . . . . . . . 
+. . . Q . . . . 
+. . . . . . Q . 
+. . . . Q . . . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . . . Q . . . 
+. . Q . . . . . 
+No Improvement - Failure 
+2. Special Iteration: 862 
+Initial State: 
+. . Q . . . . . 
+. . . . . . Q . 
+. . . Q . . . . 
+. . . . . . . Q 
+. . . . Q . . . 
+. Q . . . . . . 
+. . . . Q . . . 
+Q . . . . . . . 
+Next State: 
+. . Q . . . . . 
+. . . . . . Q . 
+. . . Q . . . . 
+. . . . . . . Q 
+. . . . Q . . . 
+. Q . . . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+No Improvement - Failure 
+3. Special Iteration: 1065 
+Initial State: 
+. . Q . . . . . 
+. . . Q . . . . 
+. . . Q . . . . 
+. . Q . . . . . 
+. . Q . . . . . 
+. . Q . . . . . 
+. . . . . . Q . 
+. . . . . . Q . 
+Next State: 
+. . Q . . . . . 
+. . . Q . . . . 
+. . . Q . . . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. . Q . . . . . 
+. . . . . . Q . 
+. . . . . . Q . 
+Next State: 
+Q . . . . . . . 
+
+. . . Q . . . . 
+. . . Q . . . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. . Q . . . . . 
+. . . . . . Q . 
+. . . . . . Q . 
+Next State: 
+Q . . . . . . . 
+. . . Q . . . . 
+. . . Q . . . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. . Q . . . . . 
+. Q . . . . . . 
+. . . . . . Q . 
+Next State: 
+Q . . . . . . . 
+. . . Q . . . . 
+. . . Q . . . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. . . . Q . . . 
+. Q . . . . . . 
+. . . . . . Q . 
+No Improvement - Failure 
+4. Special Iteration: 1159 
+Initial State: 
+. Q . . . . . . 
+. . . . . Q . . 
+. Q . . . . . . 
+. Q . . . . . . 
+. Q . . . . . . 
+. . . . . . Q . 
+. Q . . . . . . 
+. . . . . . . Q 
+Next State: 
+. . Q . . . . . 
+. . . . . Q . . 
+. Q . . . . . . 
+. Q . . . . . . 
+. Q . . . . . . 
+. . . . . . Q . 
+. Q . . . . . . 
+. . . . . . . Q 
+Next State: 
+. . Q . . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+. Q . . . . . . 
+. Q . . . . . . 
+
+. . . . . . Q . 
+. Q . . . . . . 
+. . . . . . . Q 
+Next State: 
+. . Q . . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+Q . . . . . . . 
+. Q . . . . . . 
+. . . . . . Q . 
+. Q . . . . . . 
+. . . . . . . Q 
+Next State: 
+. . Q . . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+Q . . . . . . . 
+Q . . . . . . . 
+. . . . . . Q . 
+. Q . . . . . . 
+. . . . . . . Q 
+No Improvement - Failure 
+Success Rate: 14.00% 
+Failure Rate: 86.00% 
+Average Steps (Success): 4.02 
+Average Steps (Failure): 3.06 
+
+2. Hill Climbing with Sideways move  
+
+Enter the number of queens : 8 
+1. Hill Climbing 
+2. Hill Climbing with Sideways move 
+3. Random Restart Hill Climbing without sideway move 
+4. Random Restart Hill Climbing with Sideways move 
+Enter your Choice: 2 
+1. Special Iteration: 196 
+Initial State: 
+. . . . . . . Q 
+. . . Q . . . . 
+. . . . . . . Q 
+. . . . Q . . . 
+. . . . . . Q . 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . . Q 
+Next State: 
+Q . . . . . . . 
+. . . Q . . . . 
+. . . . . . . Q 
+
+ 
+. . . . Q . . . 
+. . . . . . Q . 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . . Q 
+Next State: 
+Q . . . . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+. . . . Q . . . 
+. . . . . . Q . 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . . Q 
+Next State: 
+Q . . . . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. . . . . . Q . 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . . Q 
+Next State: 
+Q . . . . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. . . . . . Q . 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . Q . . . 
+Solution Found 
+2. Special Iteration: 332 
+Initial State: 
+. . Q . . . . . 
+Q . . . . . . . 
+Q . . . . . . . 
+. . . . . . . Q 
+. . . . Q . . . 
+. . Q . . . . . 
+. . Q . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+Q . . . . . . . 
+Q . . . . . . . 
+. . . . . . . Q 
+. . . . Q . . . 
+. . Q . . . . . 
+. . Q . . . . . 
+
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+Q . . . . . . . 
+Q . . . . . . . 
+. . . . . . . Q 
+. . . . . Q . . 
+. . Q . . . . . 
+. . Q . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+Q . . . . . . . 
+Q . . . . . . . 
+. . . . . . . Q 
+. . . . . Q . . 
+. Q . . . . . . 
+. . Q . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . . Q . 
+Q . . . . . . . 
+. . . . . . . Q 
+. . . . . Q . . 
+. Q . . . . . . 
+. . Q . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . . Q . 
+Q . . . . . . . 
+. . . . . . . Q 
+. . . . . Q . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . . Q . 
+Q . . . . . . . 
+. . . . . . . Q 
+. . . . . Q . . 
+Q . . . . . . . 
+. . Q . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . . Q . 
+Q . . . . . . . 
+. . . . . . . Q 
+
+. . . . . Q . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . . Q . 
+Q . . . . . . . 
+. . Q . . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . . Q . 
+Q . . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . . Q . . . 
+. . . . . . Q . 
+Q . . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . . Q . . . 
+. . . . . . Q . 
+Q . . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. Q . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . . . . . Q . 
+Q . . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+
+. . . . . . Q . 
+Q . . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . . Q . . . 
+. . . . . . Q . 
+Q . . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . . Q . 
+Q . . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . . Q . 
+Q . . . . . . . 
+. . Q . . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . . Q . 
+Q . . . . . . . 
+. . Q . . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+. . Q . . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+. Q . . . . . . 
+
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+. . Q . . . . . 
+Q . . . . . . . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+. . Q . . . . . 
+. . . . . . Q . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+. . Q . . . . . 
+. . . . Q . . . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+. . Q . . . . . 
+. . . . Q . . . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . . . . . Q . 
+Next State: 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+. . Q . . . . . 
+. . . . Q . . . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+. . Q . . . . . 
+
+. . . . . . Q . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+. . Q . . . . . 
+. . . . Q . . . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+. . Q . . . . . 
+Q . . . . . . . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+. . Q . . . . . 
+. . . . . . Q . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+. . Q . . . . . 
+. . . . Q . . . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+. . Q . . . . . 
+. . . . Q . . . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . . Q . . . . 
+Next State: 
+. . . Q . . . . 
+
+. . . . . Q . . 
+Q . . . . . . . 
+. . Q . . . . . 
+. . . . Q . . . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+. . Q . . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+. . Q . . . . . 
+Q . . . . . . . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. . . . . Q . . 
+. . . . . . Q . 
+. . Q . . . . . 
+Q . . . . . . . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . Q . 
+. . Q . . . . . 
+Q . . . . . . . 
+. . . . . . . Q 
+. Q . . . . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . Q . 
+. . Q . . . . . 
+Q . . . . . . . 
+. . . . . . . Q 
+. . . . . . . Q 
+
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . Q . 
+. . Q . . . . . 
+Q . . . . . . . 
+. . . . . . . Q 
+. . . . Q . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . Q . 
+. . Q . . . . . 
+Q . . . . . . . 
+. . . . . . . Q 
+. . . . . . . Q 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . Q . 
+. . Q . . . . . 
+Q . . . . . . . 
+. . . . . . . Q 
+. . . . Q . . . 
+. . . . Q . . . 
+Next State: 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . Q . 
+. . Q . . . . . 
+Q . . . . . . . 
+. . . . . . . Q 
+. . . . Q . . . 
+Q . . . . . . . 
+Next State: 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . Q . 
+. . Q . . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+. . . . Q . . . 
+Q . . . . . . . 
+Solution Found 
+3. Special Iteration: 929 
+Initial State: 
+Q . . . . . . . 
+. . Q . . . . . 
+
+. . . . . Q . . 
+. . . . . . Q . 
+. . . Q . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+. . . Q . . . . 
+Next State: 
+Q . . . . . . . 
+. . Q . . . . . 
+. . . . . Q . . 
+. . . . . . Q . 
+. Q . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+. . . Q . . . . 
+Next State: 
+Q . . . . . . . 
+. . Q . . . . . 
+. . . . Q . . . 
+. . . . . . Q . 
+. Q . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+. . . Q . . . . 
+Next State: 
+Q . . . . . . . 
+. . Q . . . . . 
+. . . . Q . . . 
+. . . . . . Q . 
+. Q . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . Q . . . 
+. . . . . . Q . 
+. Q . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+. . . . . . . Q 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . Q . . . 
+. . . . . . Q . 
+. Q . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . . . . Q 
+. . . . . . Q . 
+. Q . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . . . . Q 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . . . . Q 
+. . . Q . . . . 
+. . . . . . Q . 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . . . . Q 
+. . . Q . . . . 
+. . . . . . Q . 
+. Q . . . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . . . . Q 
+. . . Q . . . . 
+. . . . . . Q . 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . . . . Q 
+. . . Q . . . . 
+. Q . . . . . . 
+
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . . . . Q 
+. . . . . . Q . 
+. Q . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . . . . Q 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . . . . Q 
+. . . . . . Q . 
+. Q . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . . . . Q 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . . . . Q 
+. . . . . . Q . 
+. Q . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+
+. . . . . . . Q 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . . . . Q 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . . Q 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . . . . Q 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . Q . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . . . . Q 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . . Q 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . . . Q . 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . . Q 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+Q . . . . . . . 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . . Q 
+. . . . . Q . . 
+Q . . . . . . . 
+
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . . . . Q 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . . Q 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+. . . . . . Q . 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . . Q 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+Q . . . . . . . 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . . Q 
+. . . . . Q . . 
+Q . . . . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+Q . . . . . . . 
+. . . Q . . . . 
+. Q . . . . . . 
+. . . . . . . Q 
+. . . . . Q . . 
+. . . Q . . . . 
+Next State: 
+. . . . Q . . . 
+. . Q . . . . . 
+Q . . . . . . . 
+. . . . . . Q . 
+. Q . . . . . . 
+. . . . . . . Q 
+. . . . . Q . . 
+. . . Q . . . . 
+Solution Found 
+4. Special Iteration: 1039 
+Initial State: 
+. . . . Q . . . 
+Q . . . . . . . 
+. . . . . . . Q 
+
+. . Q . . . . . 
+. . . . . . . Q 
+. . . Q . . . . 
+Q . . . . . . . 
+. . Q . . . . . 
+Next State: 
+. . . . Q . . . 
+. Q . . . . . . 
+. . . . . . . Q 
+. . Q . . . . . 
+. . . . . . . Q 
+. . . Q . . . . 
+Q . . . . . . . 
+. . Q . . . . . 
+Next State: 
+. . . . Q . . . 
+. Q . . . . . . 
+. . . . . Q . . 
+. . Q . . . . . 
+. . . . . . . Q 
+. . . Q . . . . 
+Q . . . . . . . 
+. . Q . . . . . 
+Next State: 
+. . . . Q . . . 
+. Q . . . . . . 
+. . . . . Q . . 
+. . Q . . . . . 
+. . . . . . Q . 
+. . . Q . . . . 
+Q . . . . . . . 
+. . Q . . . . . 
+Next State: 
+. . . . Q . . . 
+. Q . . . . . . 
+. . . . . Q . . 
+. . Q . . . . . 
+. . . . . . Q . 
+. . . Q . . . . 
+Q . . . . . . . 
+. . . . . . . Q 
+Next State: 
+. . . . Q . . . 
+. Q . . . . . . 
+. . . . . Q . . 
+. . Q . . . . . 
+. . . . . . Q . 
+. . . Q . . . . 
+Q . . . . . . . 
+. . Q . . . . . 
+Next State: 
+
+. . . . Q . . . 
+. Q . . . . . . 
+. . . . . Q . . 
+. . Q . . . . . 
+. . . . . . Q . 
+. . . Q . . . . 
+. . . . . . . Q 
+. . Q . . . . . 
+Next State: 
+. . . . Q . . . 
+. Q . . . . . . 
+. . . . . Q . . 
+Q . . . . . . . 
+. . . . . . Q . 
+. . . Q . . . . 
+. . . . . . . Q 
+. . Q . . . . . 
+Solution Found 
+Success Rate: 94.00% 
+Failure Rate: 3.40% 
+Average Steps (Success): 19.14 
+Average Steps (Failure): 102.55 
+
+3. Random Restart Hill Climbing without sideway moves 
+
+Enter the number of queens : 8 
+1. Hill Climbing 
+2. Hill Climbing with Sideways move 
+3. Random Restart Hill Climbing without sideway move 
+4. Random Restart Hill Climbing with Sideways move 
+Enter your Choice: 3 
+Iteration 1: 
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+Steps: 4, Restarts: 0 
+
+Iteration 2: 
+. . . . . Q . .  
+. . Q . . . . .  
+
+ 
+ 
+ 
+ 
+. . . . . . Q .  
+. Q . . . . . .  
+. . . Q . . . .  
+. . . . . . . Q  
+Q . . . . . . .  
+. . . . Q . . .  
+Steps: 12, Restarts: 2 
+
+Iteration 3: 
+. . . . . . . Q  
+. . . Q . . . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+Steps: 41, Restarts: 13 
+
+Iteration 4: 
+. . Q . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . Q . .  
+Steps: 26, Restarts: 7 
+
+Iteration 5: 
+. . Q . . . . .  
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+Steps: 11, Restarts: 3 
+
+Iteration 6: 
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+Q . . . . . . .  
+. . . . Q . . .  
+Steps: 25, Restarts: 8 
+
+ 
+ 
+ 
+ 
+Iteration 7: 
+Q . . . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . Q . . . .  
+Steps: 37, Restarts: 11 
+
+Iteration 8: 
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . Q . . . . .  
+Steps: 19, Restarts: 5 
+
+Iteration 9: 
+. . . . Q . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+Steps: 13, Restarts: 3 
+
+Iteration 10: 
+. . Q . . . . .  
+. . . . . Q . .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+Steps: 15, Restarts: 3 
+
+Iteration 11: 
+Q . . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. . . . . . . Q  
+. Q . . . . . .  
+
+ 
+ 
+ 
+ 
+ 
+. . . Q . . . .  
+. . . . . Q . .  
+. . Q . . . . .  
+Steps: 7, Restarts: 2 
+
+Iteration 12: 
+. . . . . Q . .  
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . Q . . . .  
+. . . . . . . Q  
+Q . . . . . . .  
+. . . . Q . . .  
+Steps: 3, Restarts: 0 
+
+Iteration 13: 
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+Steps: 20, Restarts: 4 
+
+Iteration 14: 
+. . . . Q . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+Steps: 4, Restarts: 0 
+
+Iteration 15: 
+. . . . Q . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. Q . . . . . .  
+Steps: 40, Restarts: 12 
+
+Iteration 16: 
+. . . . . . . Q  
+
+ 
+ 
+ 
+ 
+ 
+. Q . . . . . .  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. . Q . . . . .  
+. . . . . Q . .  
+Steps: 4, Restarts: 0 
+
+Iteration 17: 
+. . Q . . . . .  
+. . . . Q . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . . Q . . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+Steps: 9, Restarts: 2 
+
+Iteration 18: 
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+Steps: 3, Restarts: 0 
+
+Iteration 19: 
+. . . Q . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . Q . .  
+Steps: 20, Restarts: 5 
+
+Iteration 20: 
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+
+ 
+ 
+ 
+ 
+Steps: 8, Restarts: 1 
+
+Iteration 21: 
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. . Q . . . . .  
+Steps: 6, Restarts: 1 
+
+Iteration 22: 
+. . . . . . Q .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . Q . . .  
+Steps: 29, Restarts: 9 
+
+Iteration 23: 
+. . . . . . Q .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. Q . . . . . .  
+. . . Q . . . .  
+Steps: 12, Restarts: 3 
+
+Iteration 24: 
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+Steps: 11, Restarts: 3 
+
+Iteration 25: 
+. . . . . Q . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . . Q  
+
+ 
+ 
+ 
+ 
+ 
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+Steps: 12, Restarts: 2 
+
+Iteration 26: 
+. . . Q . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . Q . . .  
+Steps: 9, Restarts: 2 
+
+Iteration 27: 
+. . . . Q . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+Steps: 53, Restarts: 17 
+
+Iteration 28: 
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+Steps: 15, Restarts: 3 
+
+Iteration 29: 
+. . . . . Q . .  
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . Q . . . .  
+. . . . . . . Q  
+Q . . . . . . .  
+. . . . Q . . .  
+Steps: 6, Restarts: 1 
+
+Iteration 30: 
+
+ 
+ 
+ 
+ 
+ 
+Q . . . . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. . Q . . . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . Q . . .  
+Steps: 29, Restarts: 9 
+
+Iteration 31: 
+. . . . Q . . .  
+Q . . . . . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+. . . . . Q . .  
+Steps: 3, Restarts: 0 
+
+Iteration 32: 
+. . Q . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+Steps: 15, Restarts: 4 
+
+Iteration 33: 
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . . Q . . . .  
+. Q . . . . . .  
+Steps: 5, Restarts: 0 
+
+Iteration 34: 
+. . . . . . . Q  
+. . . Q . . . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . . . Q .  
+
+ 
+ 
+ 
+ 
+. . . . Q . . .  
+Steps: 19, Restarts: 4 
+
+Iteration 35: 
+. . . . Q . . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . Q . . . .  
+. . . . . . Q .  
+Steps: 8, Restarts: 1 
+
+Iteration 36: 
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+Steps: 41, Restarts: 11 
+
+Iteration 37: 
+. . . Q . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. Q . . . . . .  
+Steps: 25, Restarts: 8 
+
+Iteration 38: 
+. . . . . . Q .  
+. . . . Q . . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . Q . . . .  
+Steps: 5, Restarts: 0 
+
+Iteration 39: 
+. . . . . . Q .  
+. . . Q . . . .  
+. Q . . . . . .  
+
+ 
+ 
+ 
+ 
+ 
+. . . . . . . Q  
+. . . . . Q . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . Q . . .  
+Steps: 12, Restarts: 3 
+
+Iteration 40: 
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . Q . . .  
+Steps: 8, Restarts: 1 
+
+Iteration 41: 
+. . Q . . . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . Q . . .  
+Steps: 21, Restarts: 5 
+
+Iteration 42: 
+. . . Q . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+Steps: 10, Restarts: 2 
+
+Iteration 43: 
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . . Q . . . .  
+Steps: 5, Restarts: 1 
+
+ 
+ 
+ 
+ 
+ 
+Iteration 44: 
+. . . . . Q . .  
+. . . Q . . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . Q . . .  
+. . Q . . . . .  
+Steps: 35, Restarts: 11 
+
+Iteration 45: 
+. . . . . Q . .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+Steps: 15, Restarts: 4 
+
+Iteration 46: 
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . . Q . . . .  
+. Q . . . . . .  
+Steps: 29, Restarts: 7 
+
+Iteration 47: 
+. . Q . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . Q . .  
+Steps: 69, Restarts: 21 
+
+Iteration 48: 
+. . . . Q . . .  
+. Q . . . . . .  
+. . . . . Q . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+
+ 
+ 
+ 
+ 
+. . . . . . . Q  
+. . Q . . . . .  
+Steps: 20, Restarts: 5 
+
+Iteration 49: 
+. . Q . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . Q . .  
+Steps: 12, Restarts: 2 
+
+Iteration 50: 
+. . . . . . Q .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . Q . .  
+Steps: 70, Restarts: 23 
+
+Iteration 51: 
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+Steps: 7, Restarts: 1 
+
+Iteration 52: 
+. . . . . . Q .  
+. . Q . . . . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . . . Q . .  
+. . . Q . . . .  
+Steps: 13, Restarts: 3 
+
+Iteration 53: 
+. . . Q . . . .  
+. . . . . . Q .  
+
+ 
+ 
+ 
+ 
+ 
+. . Q . . . . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . . . Q . .  
+Steps: 12, Restarts: 3 
+
+Iteration 54: 
+. . Q . . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+Steps: 6, Restarts: 1 
+
+Iteration 55: 
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. . Q . . . . .  
+Steps: 53, Restarts: 15 
+
+Iteration 56: 
+. . . . Q . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . . . Q .  
+Steps: 28, Restarts: 8 
+
+Iteration 57: 
+. . . . . Q . .  
+. . . Q . . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . Q . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+Steps: 7, Restarts: 1 
+
+ 
+ 
+ 
+ 
+Iteration 58: 
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . Q . .  
+Steps: 10, Restarts: 3 
+
+Iteration 59: 
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . Q . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+Steps: 29, Restarts: 6 
+
+Iteration 60: 
+Q . . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+. . Q . . . . .  
+Steps: 18, Restarts: 5 
+
+Iteration 61: 
+. . . . . . Q .  
+. . . . Q . . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . Q . . . .  
+Steps: 23, Restarts: 7 
+
+Iteration 62: 
+. . . . . Q . .  
+. . Q . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+Q . . . . . . .  
+
+ 
+ 
+ 
+ 
+ 
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . Q .  
+Steps: 35, Restarts: 9 
+
+Iteration 63: 
+. . . . . Q . .  
+. . Q . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+Steps: 31, Restarts: 9 
+
+Iteration 64: 
+. . . . Q . . .  
+. Q . . . . . .  
+. . . Q . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+Q . . . . . . .  
+Steps: 9, Restarts: 2 
+
+Iteration 65: 
+. . . . . . . Q  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+Steps: 31, Restarts: 8 
+
+Iteration 66: 
+. . . . . . Q .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . Q . .  
+Steps: 6, Restarts: 1 
+
+Iteration 67: 
+. . Q . . . . .  
+
+ 
+ 
+ 
+ 
+ 
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+Steps: 12, Restarts: 2 
+
+Iteration 68: 
+. . . Q . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+Steps: 4, Restarts: 0 
+
+Iteration 69: 
+. Q . . . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+Steps: 45, Restarts: 14 
+
+Iteration 70: 
+. . . . Q . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . Q . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . . . Q  
+Steps: 10, Restarts: 2 
+
+Iteration 71: 
+. . Q . . . . .  
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+
+ 
+ 
+ 
+ 
+Steps: 19, Restarts: 5 
+
+Iteration 72: 
+. . . . . Q . .  
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . Q . . . .  
+. . . . . . . Q  
+Q . . . . . . .  
+. . . . Q . . .  
+Steps: 26, Restarts: 7 
+
+Iteration 73: 
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . Q . . . . .  
+Steps: 4, Restarts: 0 
+
+Iteration 74: 
+. . . . Q . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+Steps: 50, Restarts: 16 
+
+Iteration 75: 
+. . Q . . . . .  
+. . . . . Q . .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+Steps: 4, Restarts: 0 
+
+Iteration 76: 
+. . . . Q . . .  
+Q . . . . . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+
+ 
+ 
+ 
+ 
+ 
+. Q . . . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+. . . . . Q . .  
+Steps: 6, Restarts: 1 
+
+Iteration 77: 
+. . . . . Q . .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+Steps: 10, Restarts: 3 
+
+Iteration 78: 
+. . . . . Q . .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+Steps: 19, Restarts: 4 
+
+Iteration 79: 
+. . . Q . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . . . Q . .  
+Steps: 16, Restarts: 5 
+
+Iteration 80: 
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . . Q . . . .  
+Steps: 81, Restarts: 24 
+
+Iteration 81: 
+
+ 
+ 
+ 
+ 
+ 
+. . . Q . . . .  
+. . . . . Q . .  
+Q . . . . . . .  
+. . . . Q . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . Q . . . . .  
+. . . . . . Q .  
+Steps: 19, Restarts: 4 
+
+Iteration 82: 
+. . . . . . . Q  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+Steps: 9, Restarts: 2 
+
+Iteration 83: 
+. . . . . Q . .  
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . Q . . . .  
+. . . . . . . Q  
+Q . . . . . . .  
+. . . . Q . . .  
+Steps: 18, Restarts: 4 
+
+Iteration 84: 
+. . . Q . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. Q . . . . . .  
+Steps: 7, Restarts: 1 
+
+Iteration 85: 
+. . . Q . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. Q . . . . . .  
+. . . . . Q . .  
+Q . . . . . . .  
+. . Q . . . . .  
+
+ 
+ 
+ 
+ 
+. . . . . . . Q  
+Steps: 3, Restarts: 0 
+
+Iteration 86: 
+. . . Q . . . .  
+. . . . . . . Q  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+Steps: 38, Restarts: 11 
+
+Iteration 87: 
+. . . Q . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . Q . . .  
+Steps: 63, Restarts: 17 
+
+Iteration 88: 
+. . . . . . Q .  
+. Q . . . . . .  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. . Q . . . . .  
+. . . . . Q . .  
+Steps: 8, Restarts: 1 
+
+Iteration 89: 
+. . Q . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . Q . .  
+Steps: 66, Restarts: 18 
+
+Iteration 90: 
+. . . Q . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+
+ 
+ 
+ 
+ 
+ 
+. Q . . . . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . Q . . .  
+Steps: 11, Restarts: 2 
+
+Iteration 91: 
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . Q . . . . .  
+Steps: 7, Restarts: 1 
+
+Iteration 92: 
+. . Q . . . . .  
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+Steps: 48, Restarts: 14 
+
+Iteration 93: 
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+Steps: 64, Restarts: 20 
+
+Iteration 94: 
+Q . . . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . Q . . . .  
+Steps: 28, Restarts: 9 
+
+ 
+ 
+ 
+ 
+ 
+Iteration 95: 
+. . . . Q . . .  
+. Q . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+Steps: 14, Restarts: 3 
+
+Iteration 96: 
+. . . . Q . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . Q . .  
+. . Q . . . . .  
+Steps: 74, Restarts: 22 
+
+Iteration 97: 
+. . . . . Q . .  
+Q . . . . . . .  
+. . . . Q . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . Q . . . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+Steps: 17, Restarts: 4 
+
+Iteration 98: 
+. . . . Q . . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . . Q . . . .  
+Steps: 4, Restarts: 0 
+
+Iteration 99: 
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . . . Q  
+
+ 
+ 
+ 
+ 
+. . . . . Q . .  
+. . . Q . . . .  
+Steps: 28, Restarts: 8 
+
+Iteration 100: 
+. . . . . Q . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+Steps: 24, Restarts: 7 
+
+Average Restarts without sideways move: 5.57 
+Average Steps required without sideways move: 21.04 
+
+4. Random Restart Hill Climbing with sideways move  
+
+Enter the number of queens : 8 
+1. Hill Climbing 
+2. Hill Climbing with Sideways move 
+3. Random Restart Hill Climbing without sideway move 
+4. Random Restart Hill Climbing with Sideways move 
+Enter your Choice: 4 
+Iteration 1: 
+. . . . . Q . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+Steps: 7, Restarts: 0 
+
+Iteration 2: 
+. Q . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Steps: 4, Restarts: 0 
+
+Iteration 3: 
+. . . Q . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. Q . . . . . .  
+Steps: 13, Restarts: 0 
+
+Iteration 4: 
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . Q . . . . .  
+Steps: 4, Restarts: 0 
+
+Iteration 5: 
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . Q . . .  
+Steps: 30, Restarts: 2 
+
+Iteration 6: 
+. . . Q . . . .  
+. . . . . Q . .  
+Q . . . . . . .  
+. . . . Q . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . Q . . . . .  
+. . . . . . Q .  
+Steps: 13, Restarts: 0 
+
+Iteration 7: 
+. . . Q . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. Q . . . . . .  
+
+ 
+ 
+ 
+ 
+ 
+. . . . . Q . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . . . Q  
+Steps: 5, Restarts: 0 
+
+Iteration 8: 
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . Q . . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+. . . . . Q . .  
+Steps: 17, Restarts: 1 
+
+Iteration 9: 
+. . . . Q . . .  
+. Q . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+Steps: 10, Restarts: 0 
+
+Iteration 10: 
+. . . . . Q . .  
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+Steps: 71, Restarts: 5 
+
+Iteration 11: 
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . . Q .  
+Steps: 24, Restarts: 1 
+
+Iteration 12: 
+
+ 
+ 
+ 
+ 
+ 
+. . Q . . . . .  
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+Steps: 17, Restarts: 1 
+
+Iteration 13: 
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. . Q . . . . .  
+Steps: 5, Restarts: 0 
+
+Iteration 14: 
+. . . Q . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . Q . . .  
+Steps: 6, Restarts: 0 
+
+Iteration 15: 
+. . . . . . Q .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . Q . . .  
+Steps: 6, Restarts: 0 
+
+Iteration 16: 
+. . . Q . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+
+ 
+ 
+ 
+ 
+. . . . . Q . .  
+Steps: 4, Restarts: 0 
+
+Iteration 17: 
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . Q . . . . .  
+Steps: 16, Restarts: 1 
+
+Iteration 18: 
+. . . . . Q . .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+Steps: 5, Restarts: 0 
+
+Iteration 19: 
+Q . . . . . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . Q . . .  
+. . Q . . . . .  
+Steps: 11, Restarts: 0 
+
+Iteration 20: 
+. . . . . Q . .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+Steps: 20, Restarts: 1 
+
+Iteration 21: 
+. . . . Q . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+
+ 
+ 
+ 
+ 
+ 
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . . . Q .  
+Steps: 26, Restarts: 1 
+
+Iteration 22: 
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . . Q . . . .  
+Steps: 46, Restarts: 3 
+
+Iteration 23: 
+. . . . Q . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . Q . .  
+. . Q . . . . .  
+Steps: 8, Restarts: 0 
+
+Iteration 24: 
+. . . . . . . Q  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+Steps: 5, Restarts: 0 
+
+Iteration 25: 
+. . . . . . Q .  
+. . Q . . . . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . . . Q . .  
+. . . Q . . . .  
+Steps: 4, Restarts: 0 
+
+ 
+ 
+ 
+ 
+ 
+Iteration 26: 
+. . . . Q . . .  
+Q . . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . Q . . . .  
+Steps: 24, Restarts: 1 
+
+Iteration 27: 
+. . . . . Q . .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+Steps: 52, Restarts: 4 
+
+Iteration 28: 
+. . . . . Q . .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+Steps: 3, Restarts: 0 
+
+Iteration 29: 
+. . . . Q . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. Q . . . . . .  
+Steps: 8, Restarts: 0 
+
+Iteration 30: 
+. . . Q . . . .  
+. . . . . Q . .  
+Q . . . . . . .  
+. . . . Q . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+
+ 
+ 
+ 
+ 
+. . Q . . . . .  
+. . . . . . Q .  
+Steps: 6, Restarts: 0 
+
+Iteration 31: 
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . . Q . . . .  
+. Q . . . . . .  
+Steps: 7, Restarts: 0 
+
+Iteration 32: 
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . Q . . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+. . . . . Q . .  
+Steps: 7, Restarts: 0 
+
+Iteration 33: 
+. . . . . . . Q  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+Steps: 13, Restarts: 0 
+
+Iteration 34: 
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+. . . . . Q . .  
+Steps: 3, Restarts: 0 
+
+Iteration 35: 
+. Q . . . . . .  
+. . . . . Q . .  
+
+ 
+ 
+ 
+ 
+ 
+Q . . . . . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+. . . . . . . Q  
+. . Q . . . . .  
+. . . . Q . . .  
+Steps: 31, Restarts: 2 
+
+Iteration 36: 
+. . . . . . Q .  
+. . . . Q . . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . Q . . . .  
+Steps: 11, Restarts: 0 
+
+Iteration 37: 
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+Steps: 141, Restarts: 11 
+
+Iteration 38: 
+. Q . . . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+Steps: 24, Restarts: 1 
+
+Iteration 39: 
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+Steps: 6, Restarts: 0 
+
+ 
+ 
+ 
+ 
+Iteration 40: 
+. . . Q . . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. Q . . . . . .  
+. . . . . Q . .  
+. . Q . . . . .  
+Steps: 14, Restarts: 0 
+
+Iteration 41: 
+. . . . . Q . .  
+. . . Q . . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . Q . . .  
+. . Q . . . . .  
+Steps: 11, Restarts: 0 
+
+Iteration 42: 
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+Steps: 21, Restarts: 1 
+
+Iteration 43: 
+. . . . Q . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . . . Q .  
+Steps: 17, Restarts: 1 
+
+Iteration 44: 
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+. . . . . Q . .  
+
+ 
+ 
+ 
+ 
+ 
+. . . . . . . Q  
+Q . . . . . . .  
+. . . . Q . . .  
+Steps: 33, Restarts: 2 
+
+Iteration 45: 
+. . Q . . . . .  
+. . . . Q . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+. . . . . Q . .  
+Steps: 10, Restarts: 0 
+
+Iteration 46: 
+. . . . Q . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+Steps: 20, Restarts: 1 
+
+Iteration 47: 
+. . . . Q . . .  
+. . Q . . . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . . . . Q . .  
+. Q . . . . . .  
+Steps: 83, Restarts: 6 
+
+Iteration 48: 
+. Q . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+Steps: 5, Restarts: 0 
+
+Iteration 49: 
+. . . . . Q . .  
+
+ 
+ 
+ 
+ 
+ 
+. . Q . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+Steps: 12, Restarts: 0 
+
+Iteration 50: 
+. . Q . . . . .  
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+Steps: 7, Restarts: 0 
+
+Iteration 51: 
+. . Q . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+Steps: 16, Restarts: 1 
+
+Iteration 52: 
+. . Q . . . . .  
+. . . . Q . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . . Q . . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+Steps: 5, Restarts: 0 
+
+Iteration 53: 
+. . . . . Q . .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+
+ 
+ 
+ 
+ 
+Steps: 7, Restarts: 0 
+
+Iteration 54: 
+. . . . Q . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. Q . . . . . .  
+Steps: 4, Restarts: 0 
+
+Iteration 55: 
+. . Q . . . . .  
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+Steps: 12, Restarts: 0 
+
+Iteration 56: 
+. . . . . Q . .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+Steps: 4, Restarts: 0 
+
+Iteration 57: 
+. . . . . Q . .  
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+Steps: 59, Restarts: 4 
+
+Iteration 58: 
+. . Q . . . . .  
+. . . . . Q . .  
+. . . Q . . . .  
+Q . . . . . . .  
+
+ 
+ 
+ 
+ 
+ 
+. . . . . . . Q  
+. . . . Q . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+Steps: 5, Restarts: 0 
+
+Iteration 59: 
+. . . . Q . . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . . Q . . . .  
+Steps: 6, Restarts: 0 
+
+Iteration 60: 
+. . . . . . Q .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . Q . . .  
+Steps: 12, Restarts: 0 
+
+Iteration 61: 
+. . Q . . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+Steps: 19, Restarts: 1 
+
+Iteration 62: 
+. . . . Q . . .  
+. Q . . . . . .  
+. . . Q . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+Q . . . . . . .  
+Steps: 5, Restarts: 0 
+
+Iteration 63: 
+
+ 
+ 
+ 
+ 
+ 
+. . . Q . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . . . Q . .  
+Steps: 5, Restarts: 0 
+
+Iteration 64: 
+. . . . Q . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+Steps: 5, Restarts: 0 
+
+Iteration 65: 
+. . . . Q . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . Q . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+Steps: 8, Restarts: 0 
+
+Iteration 66: 
+. . . Q . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+Steps: 81, Restarts: 6 
+
+Iteration 67: 
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . . Q . . . .  
+
+ 
+ 
+ 
+ 
+. Q . . . . . .  
+Steps: 20, Restarts: 1 
+
+Iteration 68: 
+. . . . Q . . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . . Q . . . .  
+Steps: 6, Restarts: 0 
+
+Iteration 69: 
+. . . Q . . . .  
+. . . . . . . Q  
+Q . . . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . Q . .  
+. . Q . . . . .  
+Steps: 32, Restarts: 2 
+
+Iteration 70: 
+. . . . . . . Q  
+. Q . . . . . .  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. . Q . . . . .  
+. . . . . Q . .  
+Steps: 8, Restarts: 0 
+
+Iteration 71: 
+. . . . . Q . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . Q . . . .  
+Steps: 19, Restarts: 1 
+
+Iteration 72: 
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . Q . . .  
+
+ 
+ 
+ 
+ 
+ 
+. . . . . . . Q  
+. . . . . Q . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . . Q .  
+Steps: 7, Restarts: 0 
+
+Iteration 73: 
+. . . . . . Q .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . Q . . .  
+Steps: 48, Restarts: 3 
+
+Iteration 74: 
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . . Q .  
+Steps: 25, Restarts: 1 
+
+Iteration 75: 
+. Q . . . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+Steps: 6, Restarts: 0 
+
+Iteration 76: 
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+Steps: 3, Restarts: 0 
+
+ 
+ 
+ 
+ 
+ 
+Iteration 77: 
+. . . . Q . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . Q . .  
+. . Q . . . . .  
+Steps: 8, Restarts: 0 
+
+Iteration 78: 
+. . . . Q . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . Q . .  
+. . Q . . . . .  
+Steps: 4, Restarts: 0 
+
+Iteration 79: 
+. . . . . Q . .  
+Q . . . . . . .  
+. . . . Q . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . Q . . . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+Steps: 40, Restarts: 3 
+
+Iteration 80: 
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . Q . . . . .  
+Steps: 15, Restarts: 0 
+
+Iteration 81: 
+. . . . Q . . .  
+. Q . . . . . .  
+. . . . . Q . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+
+ 
+ 
+ 
+ 
+. . . . . . . Q  
+. . Q . . . . .  
+Steps: 24, Restarts: 1 
+
+Iteration 82: 
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . Q . .  
+Steps: 49, Restarts: 3 
+
+Iteration 83: 
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . . Q .  
+Steps: 4, Restarts: 0 
+
+Iteration 84: 
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+Q . . . . . . .  
+. . . . Q . . .  
+Steps: 8, Restarts: 0 
+
+Iteration 85: 
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+Steps: 5, Restarts: 0 
+
+Iteration 86: 
+. . . . Q . . .  
+. Q . . . . . .  
+
+ 
+ 
+ 
+ 
+ 
+. . . . . Q . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+. . . . . . . Q  
+. . Q . . . . .  
+Steps: 16, Restarts: 1 
+
+Iteration 87: 
+. . . . . Q . .  
+. Q . . . . . .  
+. . . . . . Q .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+. . . Q . . . .  
+Steps: 10, Restarts: 0 
+
+Iteration 88: 
+. . . . . Q . .  
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . Q . . .  
+Q . . . . . . .  
+. . . Q . . . .  
+Steps: 34, Restarts: 2 
+
+Iteration 89: 
+. . . . Q . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+Q . . . . . . .  
+. . . Q . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+. . . . . Q . .  
+Steps: 16, Restarts: 1 
+
+Iteration 90: 
+Q . . . . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . Q . . . .  
+. . . . . Q . .  
+. . Q . . . . .  
+Steps: 17, Restarts: 1 
+
+ 
+ 
+ 
+ 
+Iteration 91: 
+. . Q . . . . .  
+. . . . Q . . .  
+. Q . . . . . .  
+. . . . . . . Q  
+Q . . . . . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+. . . . . Q . .  
+Steps: 13, Restarts: 0 
+
+Iteration 92: 
+. . . . Q . . .  
+Q . . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . Q . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . Q . . . .  
+Steps: 45, Restarts: 3 
+
+Iteration 93: 
+. . . . Q . . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . . Q . . . .  
+Steps: 8, Restarts: 0 
+
+Iteration 94: 
+. . . Q . . . .  
+. . . . . . Q .  
+. . . . Q . . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. Q . . . . . .  
+Steps: 11, Restarts: 0 
+
+Iteration 95: 
+. . . . Q . . .  
+. Q . . . . . .  
+. . . Q . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+
+ 
+ 
+ 
+ 
+ 
+. . . . . . . Q  
+. . . . . Q . .  
+Q . . . . . . .  
+Steps: 3, Restarts: 0 
+
+Iteration 96: 
+. . . . . . Q .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . Q . .  
+Steps: 11, Restarts: 0 
+
+Iteration 97: 
+. . . . . Q . .  
+. . . Q . . . .  
+Q . . . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+. Q . . . . . .  
+. . . . . . Q .  
+. . Q . . . . .  
+Steps: 7, Restarts: 0 
+
+Iteration 98: 
+Q . . . . . . .  
+. . . . . Q . .  
+. . . . . . . Q  
+. . Q . . . . .  
+. . . . . . Q .  
+. . . Q . . . .  
+. Q . . . . . .  
+. . . . Q . . .  
+Steps: 42, Restarts: 3 
+
+Iteration 99: 
+. . . . Q . . .  
+. . Q . . . . .  
+Q . . . . . . .  
+. . . . . . Q .  
+. Q . . . . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+. . . Q . . . .  
+Steps: 5, Restarts: 0 
+
+Iteration 100: 
+. . . Q . . . .  
+
+ 
+ 
+ 
+ 
+ 
+. Q . . . . . .  
+. . . . Q . . .  
+. . . . . . . Q  
+. . . . . Q . .  
+Q . . . . . . .  
+. . Q . . . . .  
+. . . . . . Q .  
+Steps: 19, Restarts: 1 
+
+Average Restarts with sideways move: 0.85 
+Average Steps required with sideways move: 17.87 
+
+Google Colab Link: Link 
+
+https://colab.research.google.com/drive/14o5gOnCvCk7G2hWaoimMgHnijd5Ij3Me?us
+p=sharing 
+
+Conclusion 
+
+Analysed were several forms of Hill-Climbing Search algorithms: Normal Hill-Climbing, 
+Hill-Climbing with Sideways motions, and Random Restart Hill Climbing; the results revealed 
+different success and failure rates as well as operational efficiency variations. Especially, 
+Random Restart Hill Climbing obtained a perfect success rate of one hundred percent 
+independent of sideways movements included. Sideways moves, on the other hand, greatly 
+reduce the required steps to complete the task. Regarding the NxN queens' problem, these 
+statistics draw attention to the complex behaviour of several Hill-Climbing techniques. They 
+also underline the need of choosing a strategy considering success rates as well as efficiency 
+criteria.  
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
